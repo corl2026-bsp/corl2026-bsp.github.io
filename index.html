@@ -428,23 +428,65 @@
             </div>
         </div>
 
+        <div class="row top15">
+            <div class="col-md-12">
+                <video id="main-demo-video" controls autoplay loop playsinline style="width: 100%; border-radius: 8px; display: block; background: #ffffff;">
+                    <source src="main-demo.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+        </div>
+
         <div class="row top15 bottom30">
             <div class="col-md-12">
-                <h2 style="font-size: 38px; font-weight: 350; font-variant: normal;">Abstract</h2>
-               
-                <p>
-                    <span class="sm-name">B-Spline Policy</span>
-                </p>
-                <p>
-                    <span class="sm-name">B-Spline Policy</span> 
-                </p>
+               <span style="color: rgb(153, 51, 51); font-weight: 700;">Abstract:</span> In this work, we present B-spline Policy (BSP), an action representation designed for accelerating robot manipulation policies. Rather than predicting discrete-time action chunks, BSP parameterizes actions as continuous B-spline curves defined by a set of knots and control points. This representation yields smooth, time-continuous trajectories that can be temporally scaled and executed by low-level controllers at higher frequencies and speeds. We show that B-spline–parameterized actions can be seamlessly integrated into standard policy learning pipelines by directly predicting B-spline parameters. Experiments on simulated and real-world tasks demonstrate that BSP significantly reduces task completion time, achieving substantial improvements over baseline methods while maintaining strong success rates.
+                <!-- <p> -->
+                    <!-- <span class="sm-name">B-Spline Policy</span> -->
+                <!-- </p> -->
+                <!-- <p> -->
+                    <!-- <span class="sm-name">B-Spline Policy</span>  -->
+                <!-- </p> -->
             </div>
         </div>
 
         <div style="height: 40px;"></div>
 
         <script>
-            // Keep native controls enabled on all devices so users can view time and scrub.
+            // Try to autoplay with sound. Browsers block unmuted autoplay until the
+            // user has interacted with the page, so we (1) try unmuted autoplay, (2)
+            // fall back to muted autoplay, and (3) unmute on the first user gesture.
+            (function () {
+                var video = document.getElementById('main-demo-video');
+                if (!video) return;
+
+                video.volume = 1.0;
+
+                var enableSound = function () {
+                    video.muted = false;
+                    video.volume = 1.0;
+                    video.play().catch(function () {});
+                    document.removeEventListener('pointerdown', enableSound);
+                    document.removeEventListener('click', enableSound);
+                    document.removeEventListener('keydown', enableSound);
+                    document.removeEventListener('touchstart', enableSound);
+                    document.removeEventListener('scroll', enableSound);
+                };
+
+                // Unmute at the earliest allowed moment: the first user gesture.
+                document.addEventListener('pointerdown', enableSound);
+                document.addEventListener('click', enableSound);
+                document.addEventListener('keydown', enableSound);
+                document.addEventListener('touchstart', enableSound);
+                document.addEventListener('scroll', enableSound, { passive: true });
+
+                // Attempt sound-on autoplay immediately; if blocked, play muted so the
+                // video still starts, then sound kicks in on the first interaction.
+                video.muted = false;
+                video.play().catch(function () {
+                    video.muted = true;
+                    video.play().catch(function () {});
+                });
+            })();
         </script>
     </div>
 </body>
